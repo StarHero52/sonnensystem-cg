@@ -51,23 +51,24 @@ szene.add(new THREE.AmbientLight(0xffffff, 0.1));
 
 
 
-const mondBahn = new THREE.Group();
-szene.add(mondBahn);
+// erdBahn: unsichtbarer drehpunkt in der sonne, die erde hängt daran
+const erdBahn = new THREE.Group();
+szene.add(erdBahn);
 
-const mond = new THREE.Mesh(
+// erde: radius 1, 12 einheiten von der sonne entfernt (relativ zur erdBahn)
+const erde = new THREE.Mesh(
     new THREE.SphereGeometry(1, 64, 32),
     new THREE.MeshStandardMaterial({ color: 0x4B6475 }),
 );
-mondBahn.add(mond);
+erdBahn.add(erde);
 
-mond.position.set(12, 0, 0);
+erde.position.set(12, 0, 0);
 szene.add(new THREE.AxesHelper(10));
 
-// mondfarbe: 4B6475
 
 // render-loop: wird jedes bild aufgerufen
 renderer.setAnimationLoop(() => {
-    mondBahn.rotation.y += 0.01;
+    erdBahn.rotation.y += 0.01;
     controls.update();
     renderer.render(szene, kamera);
 
