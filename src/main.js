@@ -63,12 +63,27 @@ const erde = new THREE.Mesh(
 erdBahn.add(erde);
 
 erde.position.set(12, 0, 0);
+
+// mondBahn: drehpunkt in der erde (hängt an der erde, nicht an der szene),
+// dadurch fliegt die mondbahn mit der erde um die sonne mit
+const mondBahn = new THREE.Group();
+erde.add(mondBahn);
+
+// mond: radius 0.3, 2 einheiten von der erde entfernt (relativ zur mondBahn)
+const mond = new THREE.Mesh(
+    new THREE.SphereGeometry(0.3, 32, 16),
+    new THREE.MeshStandardMaterial({ color: 0xAAAAAA }),
+);
+mondBahn.add(mond);
+mond.position.set(2, 0, 0);
+
 szene.add(new THREE.AxesHelper(10));
 
 
 // render-loop: wird jedes bild aufgerufen
 renderer.setAnimationLoop(() => {
     erdBahn.rotation.y += 0.01;
+    mondBahn.rotation.y += 0.05; // mond kreist schneller um die erde als die erde um die sonne
     controls.update();
     renderer.render(szene, kamera);
 
