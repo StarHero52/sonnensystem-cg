@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { planeten, mond as mondDaten } from "./daten.js";
 
 // szene: enthält alles, was gezeichnet wird
 const szene = new THREE.Scene();
@@ -95,9 +96,17 @@ const mond = new THREE.Mesh(
 mondBahn.add(mond);
 mond.position.x = mondAbstand;
 
+const erdDaten = planeten.find((p) => p.name === "Erde");
+
+const uhr = new THREE.Clock();
+let simTage = 0;
+const tageProSekunde = 1;
+
 // render-loop: wird jedes bild aufgerufen
 renderer.setAnimationLoop(() => {
-  erdBahn.rotation.y += 0.01;
+  const sekunden = uhr.getDelta();
+  simTage += sekunden * tageProSekunde;
+  erdBahn.rotation.y = (2 * Math.PI * simTage) / erdDaten.umlaufzeitTage;
   erde.rotation.y += 0.025;
   mondBahn.rotation.y += 0.05; // mond kreist schneller um die erde als die erde um die sonne
   controls.update();
