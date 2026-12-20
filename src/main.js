@@ -98,6 +98,8 @@ mond.position.x = mondAbstand;
 
 const erdDaten = planeten.find((p) => p.name === "Erde");
 
+const erdRotationTage = erdDaten.rotationsdauerStunden / 24;
+
 const uhr = new THREE.Clock();
 let simTage = 0;
 const tageProSekunde = 1;
@@ -107,8 +109,8 @@ renderer.setAnimationLoop(() => {
   const sekunden = uhr.getDelta();
   simTage += sekunden * tageProSekunde;
   erdBahn.rotation.y = (2 * Math.PI * simTage) / erdDaten.umlaufzeitTage;
-  erde.rotation.y += 0.025;
-  mondBahn.rotation.y += 0.05; // mond kreist schneller um die erde als die erde um die sonne
+  erde.rotation.y = (2 * Math.PI * simTage) / erdRotationTage;
+  mondBahn.rotation.y = (2 * Math.PI * simTage) / mondDaten.umlaufzeitTage;
   controls.update();
   renderer.render(szene, kamera);
 });
