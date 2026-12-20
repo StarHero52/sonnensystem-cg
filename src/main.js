@@ -1,11 +1,16 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 // szene: enthält alles, was gezeichnet wird
 const szene = new THREE.Scene();
 
 // kamera: 50° öffnungswinkel, seitenverhältnis vom fenster, sichtbar von 0.1 bis 1000
-const kamera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+const kamera = new THREE.PerspectiveCamera(
+  50,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000,
+);
 kamera.position.set(0, 20, 40);
 kamera.lookAt(0, 0, 0);
 
@@ -20,28 +25,38 @@ controls.listenToKeyEvents(window);
 const texturLoader = new THREE.TextureLoader();
 
 function ladeTextur(datei) {
-    const textur = texturLoader.load('./assets/texturen/' + datei);
-    textur.colorSpace = THREE.SRGBColorSpace;
-    return textur;
+  const textur = texturLoader.load("./assets/texturen/" + datei);
+  textur.colorSpace = THREE.SRGBColorSpace;
+  return textur;
 }
 
 function erstelleBahnlinie(radius) {
-    const punkte = [];
-    for (let i = 0; i < 128; i++) {
-        const winkel = 2 * Math.PI * i / 128;
-        punkte.push(new THREE.Vector3(radius * Math.cos(winkel), 0, radius * Math.sin(winkel)));
-    }
-    return new THREE.LineLoop(
-        new THREE.BufferGeometry().setFromPoints(punkte),
-        new THREE.LineBasicMaterial({ color: 0xb3c9e8, transparent: true, opacity: 0.4 })
+  const punkte = [];
+  for (let i = 0; i < 128; i++) {
+    const winkel = (2 * Math.PI * i) / 128;
+    punkte.push(
+      new THREE.Vector3(
+        radius * Math.cos(winkel),
+        0,
+        radius * Math.sin(winkel),
+      ),
     );
+  }
+  return new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(punkte),
+    new THREE.LineBasicMaterial({
+      color: 0xb3c9e8,
+      transparent: true,
+      opacity: 0.4,
+    }),
+  );
 }
 
 // sonne: kugel (radius 5, 64 x 32 segmente)
 // MeshBasicMaterial wird nicht beleuchtet, die sonne leuchtet ja selbst
 const sonne = new THREE.Mesh(
-    new THREE.SphereGeometry(5, 64, 32),
-    new THREE.MeshBasicMaterial({ map: ladeTextur('sonne.svg') })
+  new THREE.SphereGeometry(5, 64, 32),
+  new THREE.MeshBasicMaterial({ map: ladeTextur("sonne.svg") }),
 );
 szene.add(sonne);
 
@@ -62,8 +77,8 @@ erdBahn.add(erdSystem);
 
 // erde: radius 1, 12 einheiten von der sonne entfernt (relativ zur erdBahn)
 const erde = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 64, 32),
-    new THREE.MeshStandardMaterial({ map: ladeTextur('erde.svg') }),
+  new THREE.SphereGeometry(1, 64, 32),
+  new THREE.MeshStandardMaterial({ map: ladeTextur("erde.svg") }),
 );
 erdSystem.add(erde);
 
@@ -74,24 +89,24 @@ erdSystem.add(mondBahn, erstelleBahnlinie(mondAbstand));
 
 // mond: radius 0.3, 2 einheiten von der erde entfernt (relativ zur mondBahn)
 const mond = new THREE.Mesh(
-    new THREE.SphereGeometry(0.3, 32, 16),
-    new THREE.MeshStandardMaterial({ map: ladeTextur('mond.svg') }),
+  new THREE.SphereGeometry(0.3, 32, 16),
+  new THREE.MeshStandardMaterial({ map: ladeTextur("mond.svg") }),
 );
 mondBahn.add(mond);
 mond.position.x = mondAbstand;
 
 // render-loop: wird jedes bild aufgerufen
 renderer.setAnimationLoop(() => {
-    erdBahn.rotation.y += 0.01;
-    erde.rotation.y += 0.025;
-    mondBahn.rotation.y += 0.05; // mond kreist schneller um die erde als die erde um die sonne
-    controls.update();
-    renderer.render(szene, kamera);
+  erdBahn.rotation.y += 0.01;
+  erde.rotation.y += 0.025;
+  mondBahn.rotation.y += 0.05; // mond kreist schneller um die erde als die erde um die sonne
+  controls.update();
+  renderer.render(szene, kamera);
 });
 
 // bei größenänderung kamera und canvas anpassen, sonst wird das bild verzerrt
-window.addEventListener('resize', () => {
-    kamera.aspect = window.innerWidth / window.innerHeight;
-    kamera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+window.addEventListener("resize", () => {
+  kamera.aspect = window.innerWidth / window.innerHeight;
+  kamera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
 });
