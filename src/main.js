@@ -12,7 +12,7 @@ const kamera = new THREE.PerspectiveCamera(
   0.1,
   1000,
 );
-kamera.position.set(0, 20, 40);
+kamera.position.set(0, 60, 115);
 kamera.lookAt(0, 0, 0);
 
 // renderer: zeichnet die szene aus sicht der kamera in ein canvas
@@ -71,7 +71,7 @@ const sonne = new THREE.Mesh(
 );
 szene.add(sonne);
 
-const sonnenLicht = new THREE.PointLight(0xffffff, 300, 0, 2);
+const sonnenLicht = new THREE.PointLight(0xffffff, 2.5, 0, 0);
 szene.add(sonnenLicht);
 szene.add(new THREE.AmbientLight(0xffffff, 0.1));
 
@@ -85,7 +85,7 @@ function erstellePlanet(daten) {
   system.position.x = abstand;
   bahn.add(system);
   const kugel = new THREE.Mesh(
-    new THREE.SphereGeometry(radiusInEinheiten(daten.durchmesserKm)),
+    new THREE.SphereGeometry(radiusInEinheiten(daten.durchmesserKm), 64, 32),
     new THREE.MeshStandardMaterial({ map: ladeTextur(daten.textur) }),
   );
   system.add(kugel);
