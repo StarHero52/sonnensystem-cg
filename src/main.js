@@ -43,6 +43,7 @@ function erstelleBahnlinie(radius) {
       ),
     );
   }
+
   return new THREE.LineLoop(
     new THREE.BufferGeometry().setFromPoints(punkte),
     new THREE.LineBasicMaterial({
@@ -52,7 +53,12 @@ function erstelleBahnlinie(radius) {
     }),
   );
 }
-
+function abstandInEinheiten(abstandMioKM) {
+  return Math.sqrt(abstandMioKM);
+}
+function radiusInEinheiten(durchmesserKm) {
+  return Math.sqrt(durchmesserKm) / Math.sqrt(12756); // 12756 - durchmesser der Erde
+}
 // sonne: kugel (radius 5, 64 x 32 segmente)
 // MeshBasicMaterial wird nicht beleuchtet, die sonne leuchtet ja selbst
 const sonne = new THREE.Mesh(
