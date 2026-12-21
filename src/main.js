@@ -139,6 +139,11 @@ renderer.setAnimationLoop(() => {
   erdBahn.rotation.y = (2 * Math.PI * simTage) / erdDaten.umlaufzeitTage;
   erde.rotation.y = (2 * Math.PI * simTage) / erdRotationTage;
   mondBahn.rotation.y = (2 * Math.PI * simTage) / mondDaten.umlaufzeitTage;
+  for (const p of planetenObjekt) {
+    p.bahn.rotation.y = (2 * Math.PI * simTage) / p.daten.umlaufzeitTage;
+    p.kugel.rotation.y =
+      (2 * Math.PI * simTage) / (p.daten.rotationsdauerStunden / 24);
+  }
   controls.update();
   renderer.render(szene, kamera);
 });
