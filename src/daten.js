@@ -1,6 +1,6 @@
 export const sonne = {
   name: "Sonne",
-  textur: null,
+  textur: "sonne.svg",
   durchmesserKm: 695700 * 2,
   rotationsdauerStunden: 609.12,
   achsenneigungsgrad: 7.25,
@@ -8,7 +8,7 @@ export const sonne = {
 };
 export const mond = {
   name: "Mond",
-  textur: null,
+  textur: "mond.svg",
   durchmesserKm: 3475,
   abstandErdeMio: 0.384,
   exzentrizitaet: 0.055,
@@ -20,7 +20,7 @@ export const mond = {
 export const planeten = [
   {
     name: "Merkur",
-    textur: null,
+    textur: "merkur.svg",
     durchmesserKm: 4879,
     abstandSonneMio: 57.9,
     exzentrizitaet: 0.206,
@@ -31,7 +31,7 @@ export const planeten = [
   },
   {
     name: "Venus",
-    textur: null,
+    textur: "venus.svg",
     durchmesserKm: 12104,
     abstandSonneMio: 108.2,
     exzentrizitaet: 0.007,
@@ -42,7 +42,7 @@ export const planeten = [
   },
   {
     name: "Erde",
-    textur: null,
+    textur: "erde.svg",
     durchmesserKm: 12756,
     abstandSonneMio: 149.6,
     exzentrizitaet: 0.017,
@@ -53,7 +53,7 @@ export const planeten = [
   },
   {
     name: "Mars",
-    textur: null,
+    textur: "mars.svg",
     durchmesserKm: 6792,
     abstandSonneMio: 228.0,
     exzentrizitaet: 0.094,
@@ -64,7 +64,7 @@ export const planeten = [
   },
   {
     name: "Jupiter",
-    textur: null,
+    textur: "jupiter.svg",
     durchmesserKm: 142984,
     abstandSonneMio: 778.5,
     exzentrizitaet: 0.049,
@@ -75,7 +75,7 @@ export const planeten = [
   },
   {
     name: "Saturn",
-    textur: null,
+    textur: "saturn.svg",
     durchmesserKm: 120536,
     abstandSonneMio: 1432.0,
     exzentrizitaet: 0.052,
@@ -86,7 +86,7 @@ export const planeten = [
   },
   {
     name: "Uranus",
-    textur: null,
+    textur: "uranus.svg",
     durchmesserKm: 51118,
     abstandSonneMio: 2867.0,
     exzentrizitaet: 0.047,
@@ -97,7 +97,7 @@ export const planeten = [
   },
   {
     name: "Neptun",
-    textur: null,
+    textur: "neptun.svg",
     durchmesserKm: 49528,
     abstandSonneMio: 4515.0,
     exzentrizitaet: 0.01,
