@@ -75,6 +75,24 @@ const sonnenLicht = new THREE.PointLight(0xffffff, 300, 0, 2);
 szene.add(sonnenLicht);
 szene.add(new THREE.AmbientLight(0xffffff, 0.1));
 
+function erstellePlanet(daten) {
+  const abstand = abstandInEinheiten(daten.abstandSonneMio);
+  const bahn = new THREE.Group();
+  szene.add(bahn, erstelleBahnlinie(abstand));
+  const system = new THREE.Group();
+  system.position.x = abstand;
+  bahn.add(system);
+  const kugel = new THREE.Mesh(
+    new THREE.SphereGeometry(radiusInEinheiten(daten.durchmesserKm)),
+    new THREE.MeshStandardMaterial({ map: ladeTextur(daten.textur) }),
+  );
+  system.add(kugel);
+  return { daten, bahn, system, kugel };
+}
+const planetenObjekt = [];
+for (const daten of planeten) {
+  planetenObjekt.push(erstellePlanet(daten));
+}
 // erdBahn: unsichtbarer drehpunkt in der sonne, die erde hängt daran
 const erdBahn = new THREE.Group();
 const erdAbstand = 12;
