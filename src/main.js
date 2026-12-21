@@ -75,6 +75,8 @@ const sonnenLicht = new THREE.PointLight(0xffffff, 300, 0, 2);
 szene.add(sonnenLicht);
 szene.add(new THREE.AmbientLight(0xffffff, 0.1));
 
+// baut einen planeten aus einem eintrag in daten.js:
+// bahn (drehpunkt in der sonne) -> system (position auf der bahn) -> kugel (dreht sich um sich selbst)
 function erstellePlanet(daten) {
   const abstand = abstandInEinheiten(daten.abstandSonneMio);
   const bahn = new THREE.Group();
@@ -89,32 +91,21 @@ function erstellePlanet(daten) {
   system.add(kugel);
   return { daten, bahn, system, kugel };
 }
+
+// alle planeten erstellen, die fertigen objekte für den render-loop merken
 const planetenObjekt = [];
 for (const daten of planeten) {
   planetenObjekt.push(erstellePlanet(daten));
 }
-// erdBahn: unsichtbarer drehpunkt in der sonne, die erde hängt daran
-const erdBahn = new THREE.Group();
-const erdAbstand = 12;
+
+// abstand mond-erde, nicht skaliert (echt wäre er zu klein, um ihn zu sehen)
 const mondAbstand = 2;
-szene.add(erdBahn, erstelleBahnlinie(erdAbstand));
 
-// Der gemeinsame Mittelpunkt übernimmt nur den Umlauf, nicht die Eigenrotation der Erde.
-const erdSystem = new THREE.Group();
-erdSystem.position.x = erdAbstand;
-erdBahn.add(erdSystem);
-
-// erde: radius 1, 12 einheiten von der sonne entfernt (relativ zur erdBahn)
-const erde = new THREE.Mesh(
-  new THREE.SphereGeometry(1, 64, 32),
-  new THREE.MeshStandardMaterial({ map: ladeTextur("erde.svg") }),
-);
-erdSystem.add(erde);
-
-// mondBahn: drehpunkt in der erde (hängt am erdSystem, nicht an der rotierenden erdkugel),
-// dadurch fliegt die mondbahn mit der erde um die sonne mit
+// mondBahn: drehpunkt in der erde. hängt am system der erde, nicht an der kugel,
+// sonst würde sich der mond mit der eigenrotation mitdrehen
+const erdObjekt = planetenObjekt.find((p) => p.daten.name === "Erde");
 const mondBahn = new THREE.Group();
-erdSystem.add(mondBahn, erstelleBahnlinie(mondAbstand));
+erdObjekt.system.add(mondBahn, erstelleBahnlinie(mondAbstand));
 
 // mond: radius 0.3, 2 einheiten von der erde entfernt (relativ zur mondBahn)
 const mond = new THREE.Mesh(
@@ -124,10 +115,6 @@ const mond = new THREE.Mesh(
 mondBahn.add(mond);
 mond.position.x = mondAbstand;
 
-const erdDaten = planeten.find((p) => p.name === "Erde");
-
-const erdRotationTage = erdDaten.rotationsdauerStunden / 24;
-
 const uhr = new THREE.Clock();
 let simTage = 0;
 const tageProSekunde = 1;
@@ -136,9 +123,8 @@ const tageProSekunde = 1;
 renderer.setAnimationLoop(() => {
   const sekunden = uhr.getDelta();
   simTage += sekunden * tageProSekunde;
-  erdBahn.rotation.y = (2 * Math.PI * simTage) / erdDaten.umlaufzeitTage;
-  erde.rotation.y = (2 * Math.PI * simTage) / erdRotationTage;
   mondBahn.rotation.y = (2 * Math.PI * simTage) / mondDaten.umlaufzeitTage;
+  // umlauf um die sonne und eigenrotation, beides nach nasa-daten
   for (const p of planetenObjekt) {
     p.bahn.rotation.y = (2 * Math.PI * simTage) / p.daten.umlaufzeitTage;
     p.kugel.rotation.y =
