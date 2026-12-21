@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Saturn Ring - Transparente Textur</title>
+  <!-- Transparente konzentrische Saturn-Ringe fuer THREE.RingGeometry -->
+  <g id="saturn-ringe" fill="none">
+    <circle cx="512" cy="512" r="227.5" stroke="#A99B81" stroke-width="23.0" stroke-opacity="0.36"/>
+    <circle cx="512" cy="512" r="249.5" stroke="#C2B18E" stroke-width="25.0" stroke-opacity="0.56"/>
+    <circle cx="512" cy="512" r="278.0" stroke="#D7C194" stroke-width="36.0" stroke-opacity="0.9"/>
+    <circle cx="512" cy="512" r="310.0" stroke="#EADBB8" stroke-width="32.0" stroke-opacity="0.96"/>
+    <circle cx="512" cy="512" r="336.0" stroke="#CBB182" stroke-width="24.0" stroke-opacity="0.94"/>
+    <circle cx="512" cy="512" r="355.0" stroke="#E3D2AA" stroke-width="18.0" stroke-opacity="0.92"/>
+    <circle cx="512" cy="512" r="409.0" stroke="#D3BE95" stroke-width="30.0" stroke-opacity="0.84"/>
+    <circle cx="512" cy="512" r="438.0" stroke="#E0CEAA" stroke-width="32.0" stroke-opacity="0.86"/>
+    <circle cx="512" cy="512" r="471.0" stroke="#C3AC83" stroke-width="18.0" stroke-opacity="0.8"/>
+    <circle cx="512" cy="512" r="490.5" stroke="#D8C7A4" stroke-width="7.0" stroke-opacity="0.55"/>
+  </g>
+</svg>
