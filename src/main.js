@@ -22,7 +22,11 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 const controls = new OrbitControls(kamera, renderer.domElement);
 controls.listenToKeyEvents(window);
-
+controls.mouseButtons = {
+  LEFT: THREE.MOUSE.PAN,
+  MIDDLE: THREE.MOUSE.DOLLY,
+  RIGHT: THREE.MOUSE.ROTATE,
+};
 const texturLoader = new THREE.TextureLoader();
 
 function ladeTextur(datei) {
